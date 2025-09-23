@@ -1,11 +1,11 @@
 import React from 'react';
 
-function Index() {
+function Create() {
   return (
     <div className='register-page container mt-10'>
-        Register
+      Register
     </div>
   )
 }
 
-export default Index
+export default Create

@@ -13,7 +13,7 @@ class LoginController extends Controller
      */
     public function create(): Response
     {
-        return Inertia::render('login/Index');
+        return Inertia::render('login/Create');
     }
 
     /**

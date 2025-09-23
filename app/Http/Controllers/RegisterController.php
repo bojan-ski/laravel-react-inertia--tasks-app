@@ -13,7 +13,7 @@ class RegisterController extends Controller
      */
     public function create(): Response
     {
-        return Inertia::render('register/Index');
+        return Inertia::render('register/Create');
     }
 
     /**
