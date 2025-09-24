@@ -6,7 +6,7 @@ function DesktopNavbar() {
     const { auth } = usePage().props;
 
     return (
-        <nav id="desktop-navbar" class="hidden md:block">
+        <nav id="desktop-navbar" className="hidden md:block">
             <NavLink
                 label='Home'
                 link='/'
