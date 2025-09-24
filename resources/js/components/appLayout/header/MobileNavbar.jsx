@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { usePage } from '@inertiajs/react';
 import NavLink from '../../global/Navlink';
 
-export default function MobileNavbar() {
+function MobileNavbar() {
     const { auth } = usePage().props;
     const [open, setOpen] = useState(false);
 
@@ -77,3 +77,5 @@ export default function MobileNavbar() {
         </nav>
     );
 }
+
+export default MobileNavbar

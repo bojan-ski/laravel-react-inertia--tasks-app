@@ -7,7 +7,7 @@ function Layout({ children }) {
         <>
             <Header />
 
-            <main className='container'>
+            <main className='container mx-auto'>
                 {children}
             </main>
 

@@ -5,6 +5,7 @@ import LogoutOption from './LogoutOption';
 
 function AuthOptions() {
     const { auth } = usePage().props;
+    console.log(auth);    
     
     return (
         <div class="auth-features">
