@@ -4,8 +4,7 @@ import NavLinkButton from '../../global/NavLinkButton';
 import LogoutOption from './LogoutOption';
 
 function AuthOptions() {
-    const { auth } = usePage().props;
-    console.log(auth);    
+    const { auth } = usePage().props;  
     
     return (
         <div class="auth-features">
