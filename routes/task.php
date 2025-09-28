@@ -5,9 +5,8 @@ use App\Http\Controllers\TaskController;
 use App\Http\Middleware\IsOwnerMiddleware;
 
 Route::prefix('tasks')->group(function () {
-    Route::get('/', [TaskController::class, 'index'])->name('task.index');
-
     Route::middleware('auth')->group(function () {
+        Route::get('/', [TaskController::class, 'index'])->name('task.index');
         Route::get('/create', [TaskController::class, 'create'])->name('task.create');
         Route::post('/store', [TaskController::class, 'store'])->name('task.store');
 
@@ -17,7 +16,7 @@ Route::prefix('tasks')->group(function () {
             
             Route::delete('/{task}/destroy', [TaskController::class, 'destroy'])->name('task.destroy');
         });
+        
+        Route::get('/{task}', [TaskController::class, 'show'])->name('task.show');
     });
-
-    Route::get('/{task}', [TaskController::class, 'show'])->name('task.show');
 });

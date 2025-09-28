@@ -39,7 +39,7 @@ class RegisterController extends Controller
             User::create($formData);
 
             // redirect user - with success msg 
-            return redirect()->route('login.create')->with('success', 'Account created. You can login now.');
+            return redirect()->route('login')->with('success', 'Account created. You can login now.');
         } catch (\Exception $e) {
             // redirect user - with error msg
             return back()->with('error', 'There was an error creating your account!');

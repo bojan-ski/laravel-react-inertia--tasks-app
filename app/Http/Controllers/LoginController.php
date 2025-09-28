@@ -23,8 +23,6 @@ class LoginController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        // dd($request);
-
         // check user provided credentials
         $formData = $request->validate([
             'email' => 'required|string|email|max:48',
