@@ -79,7 +79,7 @@ function Create() {
                 {/* submit */}
                 <FormSubmitButton
                     btnCss='border rounded-sm py-2 px-5 text-white bg-yellow-500 hover:bg-yellow-600 transition cursor-pointer font-semibold'
-                    btnLabel='Register'
+                    btnLabel='Add Task'
                 />
             </FormWrapper>
 

@@ -14,16 +14,28 @@ class TaskController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(): Response
+    public function index(Request $request): Response
     {
-        // get user profile data
-        $user = Auth::user();
-
         // get user tasks
-        $userTasks = $user->userTasks()->latest()->paginate(12);
+        $query = $request->user()->userTasks()->latest();
+
+         // filter feature
+        if ($request->has('status') && $request->status !== 'all') {
+            $formData = $request->validate([
+                'status' => 'required|string|in:all,1,0'
+            ]);
+
+            $query->where('completed', $formData);
+        }
+
+        // get user tasks 
+        $userTasks = $query->paginate(12)->withQueryString();
 
         // return inertia view
-        return Inertia::render('task/Index', ['userTasks' => $userTasks]);
+        return Inertia::render('task/Index', [
+            'userTasks' => $userTasks,
+            'filters' => $request->only('status'),
+        ]);
     }
 
     /**
