@@ -53,7 +53,7 @@ function Create() {
                     minlength={20} 
                     maxlength={500}
                     rows={10}
-                    // required={true}
+                    required={true}
                     value={data.description}
                     onMutate={(e) => setData('description', e.target.value)}
                     placeholder='max 500 characters' 

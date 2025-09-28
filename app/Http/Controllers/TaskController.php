@@ -71,8 +71,6 @@ class TaskController extends Controller
             // redirect user - with success msg 
             return redirect()->route('task.index')->with('success', 'New task created');
         } catch (\Exception $e) {
-            dd($e);
-
             // redirect with error msg
             return back()->with('error', 'Create task error!');
         }
@@ -81,17 +79,33 @@ class TaskController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Task $task): Response
     {
-        //
+        return Inertia::render('task/Edit', ['task' => $task]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Task $task): RedirectResponse
     {
-        //
+        // validate form data
+        $formData = $request->validate([
+            'title' => 'required|string|min:2|max:48',
+            'description' => 'required|string|min:10|max:500',
+            'due_date' => 'required|string',
+        ]);
+
+        try {
+            // update task 
+            $task->update($formData);
+
+            // redirect with success msg 
+            return redirect()->route('task.index')->with('success', 'Task updated');
+        } catch (\Exception $e) {
+            // redirect with error msg
+            return back()->with('error', 'Update task error!');
+        }
     }
 
     /**
