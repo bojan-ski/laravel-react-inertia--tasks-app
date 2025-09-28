@@ -3,11 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
 use Inertia\Response;
 use App\Models\Task;
-use Illuminate\Http\RedirectResponse;
 
 class TaskController extends Controller
 {
@@ -79,14 +79,6 @@ class TaskController extends Controller
     }
 
     /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
      * Show the form for editing the specified resource.
      */
     public function edit(string $id)
@@ -105,8 +97,17 @@ class TaskController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Task $task): RedirectResponse
     {
-        //
+        try {
+            // delete from db
+            $task->delete();
+
+            // redirect with success msg           
+            return back()->with('success', 'Task deleted.');
+        } catch (\Exception $e) {
+            // redirect with error msg
+            return back()->with('error', 'Delete task error!');
+        }
     }
 }
