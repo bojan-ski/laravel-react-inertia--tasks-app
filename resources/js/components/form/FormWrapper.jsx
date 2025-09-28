@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 function FormWrapper({ children, onSubmit, formCss }) {
   return (
@@ -8,7 +8,7 @@ function FormWrapper({ children, onSubmit, formCss }) {
     >
       {children}
     </form>
-  )
+  );
 }
 
-export default FormWrapper
+export default FormWrapper;
