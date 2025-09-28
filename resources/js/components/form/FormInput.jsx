@@ -1,6 +1,6 @@
 import React from "react";
 
-const FormInput = ({ label, name, type, placeholder, value, defaultValue, required, onMutate, disabled, maxLength, minLength, max, min, divCss, labelCss, inputCss, error }) => {
+const FormInput = ({ label, name, type = 'text', placeholder, value, defaultValue, required, onMutate, disabled, maxLength, minLength, max, min, divCss = '', labelCss = '', inputCss = '', error }) => {
     return (
         <div className={divCss}>
             {label && (

@@ -7,7 +7,7 @@ function AuthOptions() {
     const { auth } = usePage().props;  
     
     return (
-        <div class="auth-features">
+        <div className="auth-features">
             {!auth.user ? (
                 <>
                     <NavLinkButton label="Register" link="/register" />

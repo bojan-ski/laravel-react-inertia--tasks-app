@@ -46,7 +46,7 @@ class User extends Authenticatable
     }
 
     // relation to the tasks table
-    public function userJobs(): HasMany
+    public function userTasks(): HasMany
     {
         return $this->hasMany(Task::class);
     }
