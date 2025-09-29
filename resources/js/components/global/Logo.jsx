@@ -5,7 +5,7 @@ function Logo() {
   return (
     <h2 className="text-4xl font-bold">
       <Link href={"/"} className="cursor-pointer">
-        App Logo
+        Logo
       </Link>
     </h2>
   );

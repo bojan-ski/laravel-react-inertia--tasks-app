@@ -32,7 +32,7 @@ function Index({ userTasks, filters }) {
       </section>
 
       {/* tasks listings container */}
-      <section className="user-tasks-list">
+      <section className="user-tasks-list mb-10">
         {userTasks.length == 0 ? (
           <NoDataMessage message="You have no tasks" />
         ) : (

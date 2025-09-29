@@ -13,6 +13,8 @@ Route::prefix('tasks')->group(function () {
         Route::middleware(IsOwnerMiddleware::class)->group(function () {
             Route::get('/{task}/edit', [TaskController::class, 'edit'])->name('task.edit');
             Route::put('/{task}/update', [TaskController::class, 'update'])->name('task.update');
+
+            Route::put('/{task}/status', [TaskController::class, 'status'])->name('task.status');
             
             Route::delete('/{task}/destroy', [TaskController::class, 'destroy'])->name('task.destroy');
         });

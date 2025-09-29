@@ -19,7 +19,7 @@ class TaskController extends Controller
         // get user tasks
         $query = $request->user()->userTasks()->latest();
 
-         // filter feature
+        // filter feature
         if ($request->has('status') && $request->status !== 'all') {
             $formData = $request->validate([
                 'status' => 'required|string|in:all,1,0'
@@ -105,6 +105,24 @@ class TaskController extends Controller
         } catch (\Exception $e) {
             // redirect with error msg
             return back()->with('error', 'Update task error!');
+        }
+    }
+
+    /**
+     * Update task status
+     */
+    public function status(Request $request, Task $task): RedirectResponse
+    {
+        $formData = $request->validate([
+            'completed' => 'required|in:1,0',
+        ]);
+
+        try {
+            $task->update(['completed' => $formData['completed']]);
+
+            return back()->with('success', 'Task status updated');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Update task status error!');
         }
     }
 
